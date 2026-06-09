@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خالد بن محمد | صناعة بصرية وإخراج سينمائي</title>
+    <!-- Google Fonts: Cairo & Amiri for Luxury Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-pearl: #FDFBF7;
+            --gold-champagne: #D4AF37;
+            --gold-light: #F3E5AB;
+            --text-dark: #3A352E;
+            --text-light: #70695E;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(212, 175, 55, 0.25);
+            --font-luxury: 'Amiri', serif;
+            --font-main: 'Cairo', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body, html {
+            font-family: var(--font-main);
+            background-color: var(--bg-pearl);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 3D Canvas Background */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-pearl);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-champagne);
+            border-radius: 4px;
+        }
+
+        /* Glassmorphic Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(253, 251, 247, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: var(--font-luxury);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #8A7322, var(--gold-champagne), #F3E5AB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-champagne);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-champagne);
+        }
+
+        /* Main Content Wrapper */
+        main {
+            position: relative;
+            z-index: 2;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 120px 8% 60px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Glassmorphic Cards Style */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.05);
+            transition: transform 0.5s cubic-bezier(0.1, 0.8, 0.2, 1), box-shadow 0.5s ease;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: var(--font-luxury);
+            font-size: 2.8rem;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '♦';
+            font-size: 1.2rem;
+            position: absolute;
+            bottom: -20px;
+            right: 0;
+            color: var(--gold-champagne);
+        }
+
+        /* 1. Hero Section */
+        #hero {
+            align-items: flex-start;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-luxury);
+            font-size: 4rem;
+            line-height: 1.3;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .premium-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(243,229,171,0.4));
+            border: 2px solid var(--gold-champagne);
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+            transform-style: preserve-3d;
+        }
+
+        .premium-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            background: linear-gradient(135deg, var(--gold-champagne), var(--gold-light));
+            color: #white;
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+        }
+
+        /* 2. Media Hub Section */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .media-tablet {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+        }
+
+        .media-tablet img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .media-tablet:hover img {
+            transform: scale(1.1);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(58, 53, 46, 0.8), rgba(0,0,0,0));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0.9;
+            transition: opacity 0.4s ease;
+        }
+
+        .media-tablet:hover .video-overlay {
+            opacity: 1;
+        }
+
+        .channel-logo {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #d32f2f; /* Mocking News Channel feel */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .media-tablet:nth-child(2) .channel-logo { color: #1e88e5; }
+        .media-tablet:nth-child(3) .channel-logo { color: #ffb300; }
+
+        .video-title {
+            color: #FFF;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 3. Cinematic Showcase (Carousel/Grid) */
+        .portfolio-carousel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.05);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-info {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 30px 20px;
+            background: linear-gradient(to top, rgba(253, 251, 247, 0.95) 40%, rgba(253, 251, 247, 0));
+            transform: translateY(60px);
+            transition: transform 0.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+
+        .portfolio-item:hover .portfolio-info {
+            transform: translateY(0);
+        }
+
+        .portfolio-info h4 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .portfolio-info p {
+            font-size: 0.85rem;
+            color: var(--gold-champagne);
+            font-weight: 600;
+        }
+
+        /* 4. Profile & Services */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .profile-text p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .services-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .service-box {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .service-box:hover {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: var(--gold-champagne);
+            transform: translateY(-5px);
+        }
+
+        .service-box i {
+            font-size: 2rem;
+            color: var(--gold-champagne);
+            margin-bottom: 15px;
+        }
+
+        .service-box h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .journal-visual {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid var(--gold-light);
+            box-shadow: 0 30px 60px rgba(212,175,55,0.1);
+        }
+
+        .journal-visual img {
+            width: 100%;
+            display: block;
+        }
+
+        /* 5. Contact Section */
+        .contact-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .contact-form .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--gold-champagne);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .contact-form button {
+            grid-column: span 2;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        /* Lightbox (Popup) Styling */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(253, 251, 247, 0.98);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            padding: 40px;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 16px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.1);
+            border: 4px solid var(--gold-light);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            font-size: 2rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            color: var(--gold-champagne);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+            color: var(--text-light);
+            background: rgba(253, 251, 247, 0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .profile-container { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .contact-form { grid-template-columns: 1fr; }
+            .contact-form .full-width { grid-column: span 1; }
+            .contact-form button { grid-column: span 1; }
+            .nav-links { display: none; } /* Simplified for prototype */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D WebGL Background Scene -->
+    <div id="webgl-container"></div>
+
+    <!-- Premium Navigation Bar -->
+    <nav>
+        <a href="#" class="logo">خالد بن محمد</a>
+        <ul class="nav-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#media">المركز الإعلامي</a></li>
+            <li><a href="#portfolio">روائع الأعمال</a></li>
+            <li><a href="#profile">القصة والخدمات</a></li>
+            <li><a href="#contact">تواصل معي</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Layers -->
+    <main>
+
+        <!-- 1. Hero Section -->
+        <section id="hero">
+            <div class="hero-content glass-panel">
+                <h1>خالد بن محمد</h1>
+                <h2 style="font-family: var(--font-luxury); color: var(--gold-champagne); font-size: 2rem; margin-bottom: 20px;">صناعة بصرية وإخراج سينمائي</h2>
+                <p>نُجَسِّد الأفكارَ في فضاءِ العدسةِ لتُصبحَ واقعاً سينمائياً آسِراً. نجمعُ بين فخامة الرؤية الإبداعية وأحدث تقنيات الإخراج العالمية لترك بصمة بصرية لا تُنسى.</p>
+                <a href="#portfolio" class="premium-btn">
+                    <span>اكتشف عالم الإبداع</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Media Hub Section -->
+        <section id="media">
+            <h3 class="section-title">الظهور الإعلامي واللقاءات</h3>
+            <div class="media-grid">
+                
+                <div class="media-tablet glass-panel" data-src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=1200">
+                    <span class="channel-logo">العربية Al Arabiya</span>
+                    <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&q=80&w=600" alt="Al Arabiya Interview">
+                    <div class="video-overlay">
+                        <div class="video-title"><i class="fa-solid fa-circle-play"></i> لقاء خاص: مستقبل السينما العربية وتحديات الإخراج</div>
+                    </div>
+                </div>
+
+                <div class="media-tablet glass-panel" data-src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&q=80&w=1200">
+                    <span class="channel-logo" style="color: #0d47a1;">MBC 1</span>
+                    <img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&q=80&w=600" alt="MBC Interview">
+                    <div class="video-overlay">
+                        <div class="video-title"><i class="fa-solid fa-circle-play"></i> برنامج صباح الخير يا عرب وسحر الصورة الفوتوغرافية</div>
+                    </div>
+                </div>
+
+                <div class="media-tablet glass-panel" data-src="https://images.unsplash.com/photo-1478720563466-8b1a09524594?auto=format&fit=crop&q=80&w=1200">
+                    <span class="channel-logo" style="color: #ff6d00;">سكاي نيوز</span>
+                    <img src="https://images.unsplash.com/photo-1533750349088-cd871a72319a?auto=format&fit=crop&q=80&w=600" alt="Sky News">
+                    <div class="video-overlay">
+                        <div class="video-title"><i class="fa-solid fa-circle-play"></i> حوار حول صناعة الأفلام الوثائقية والجوائز العالمية</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Cinematic Showcase Section -->
+        <section id="portfolio">
+            <h3 class="section-title">روائع الأعمال الفنية</h3>
+            <div class="portfolio-carousel">
+                
+                <div class="portfolio-item glass-panel" data-src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=1200">
+                    <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=600" alt="Cinematic Landscape">
+                    <div class="portfolio-info">
+                        <h4>صمت الصحراء الممتد</h4>
+                        <p>فيلم وثائقي سينمائي - تصوير وتوجيه فني</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item glass-panel" data-src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&q=80&w=1200">
+                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&q=80&w=600" alt="High Fashion Portrait">
+                    <div class="portfolio-info">
+                        <h4>بورتريه الظل والضوء</h4>
+                        <p>جلسة تصوير للأزياء الراقية والوجوه الثقافية</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item glass-panel" data-src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=1200">
+                    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=600" alt="Behind the scenes">
+                    <div class="portfolio-info">
+                        <h4>خلف كواليس الأثر</h4>
+                        <p>لقطة حية من موقع تصوير العمل الدرامي القادم</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Profile & Services Section -->
+        <section id="profile">
+            <div class="glass-panel">
+                <div class="profile-container">
+                    <div class="profile-text">
+                        <h3 class="section-title">شغف الصنعة والإبداع</h3>
+                        <p>يرتبط اسم خالد بن محمد دائمًا بالأعمال البصرية الفريدة ذات الطابع النخبوي. يمتد مساره المهني لسنوات من القيادة الإبداعية، حيث عمل كمخرج ومستشار إعلامي للعديد من الجهات الرائدة والإنتاجات الدرامية والوثائقية الضخمة.</p>
+                        
+                        <div class="services-list">
+                            <div class="service-box">
+                                <i class="fa-solid fa-clapperboard"></i>
+                                <h4>الإنتاج السينمائي</h4>
+                            </div>
+                            <div class="service-box">
+                                <i class="fa-solid fa-camera-retro"></i>
+                                <h4>التصوير الاحترافي</h4>
+                            </div>
+                            <div class="service-box">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <h4>الإخراج الإبداعي</h4>
+                            </div>
+                            <div class="service-box">
+                                <i class="fa-solid fa-microphone-lines"></i>
+                                <h4>الاستشارات الإعلامية</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="journal-visual">
+                        <!-- A luxury conceptual photography placeholder representing a physical asset -->
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=800" alt="Director's Journal Mockup">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section -->
+        <section id="contact">
+            <div class="contact-wrapper glass-panel">
+                <h3 class="section-title" style="text-align: center; display: block; margin-bottom: 50px;">لنبدأ قصة نجاحك</h3>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('شكرًا لتواصلكم. سيتم الرد من المكتب الإعلامي في أقرب وقت.');">
+                    <div class="form-group">
+                        <label>الاسم الكريم</label>
+                        <input type="text" placeholder="خالد بن محمد" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" placeholder="name@luxury.com" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>نوع المشروع أو الاستشارة</label>
+                        <input type="text" placeholder="إنتاج فيلم وثائقي، تغطية إعلامية، إخراج فني...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>تفاصيل الرؤية الإبداعية</label>
+                        <textarea rows="5" placeholder="اكتب ملامح مشروعك الطموح هنا..."></textarea>
+                    </div>
+                    <button type="submit" class="premium-btn full-width">
+                        <span>إرسال الطلب للمكتب الإبداعي</span>
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive Lightbox Layer -->
+    <div class="lightbox" id="portfolio-lightbox">
+        <i class="fa-solid fa-xmark lightbox-close" id="lightbox-close"></i>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="Enlarged View">
+    </div>
+
+    <!-- Footer Platform -->
+    <footer>
+        <p>© 2026 خالد بن محمد. جميع الحقوق محفوظة للمكتب الإعلامي والإبداعي.</p>
+    </footer>
+
+    <!-- Three.js Library for 3D Graphics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP for Smooth Fluid Physics Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // --- 1. TECHNICAL THREE.JS IMPLEMENTATION (3D LIQUID SILK ENVIRONMENT) ---
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        
+        // Luxury Luminous Ambient Tint Setup
+        scene.background = new THREE.Color('#FDFBF7');
+        scene.fog = new THREE.FogExp2('#FDFBF7', 0.015);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 8;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Architectural Procedural Geometry: Generating the Dynamic Floating Silk Mesh
+        const geometry = new THREE.ParametricGeometry((u, v, target) => {
+            const x = (u - 0.5) * 15;
+            const y = (v - 0.5) * 15;
+            const z = Math.sin(u * Math.PI * 2) * Math.cos(v * Math.PI * 2) * 0.5;
+            target.set(x, y, z);
+        }, 40, 40);
+
+        // Premium Material Configuration (Champagne Gold Refractive Sheen & Smooth Wireframe Shading)
+        const material = new THREE.MeshStandardMaterial({
+            color: 0xD4AF37,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.13,
+            roughness: 0.2,
+            metalness: 0.8
+        });
+        const silkMesh = new THREE.Mesh(geometry, material);
+        scene.add(silkMesh);
+
+        // High-End Studio Lighting Configuration (Volumetric Soft Lighting Design)
+        const ambientLight = new THREE.AmbientLight('#FFFFFF', 0.7);
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight('#F3E5AB', 1.5);
+        directionalLight.position.set(5, 10, 7);
+        scene.add(directionalLight);
+
+        const pointLight = new THREE.PointLight('#D4AF37', 1, 15);
+        pointLight.position.set(-4, -3, 4);
+        scene.add(pointLight);
+
+        // Parallax Interaction State Variables
+        let mouseX = 0, mouseY = 0;
+        let targetX = 0, targetY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        // Responsive Engine Auto-Adjustment Loop
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Core 3D Render Loop & Continuous Inertial Animation Frame
+        const clock = new THREE.Clock();
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+
+            const elapsedTime = clock.getElapsedTime();
+
+            // Real-time Physics-based Ripple Wave Generation on the Fabric Texture
+            const positionAttribute = geometry.attributes.position;
+            for (let i = 0; i < positionAttribute.count; i++) {
+                const u = positionAttribute.getX(i);
+                const v = positionAttribute.getY(i);
+                
+                // Mathematical equation simulating natural organic fluid silk movement
+                const zNorm = Math.sin(u * 0.5 + elapsedTime * 0.6) * Math.cos(v * 0.5 + elapsedTime * 0.4) * 0.4;
+                positionAttribute.setZ(i, zNorm);
+            }
+            geometry.computeVertexNormals();
+            positionAttribute.needsUpdate = true;
+
+            // Fluid Reactive Camera Parallax Calculations
+            targetX = mouseX * 2.5;
+            targetY = -mouseY * 2.5;
+            
+            silkMesh.rotation.y += 0.002;
+            silkMesh.position.x += (targetX - silkMesh.position.x) * 0.05;
+            silkMesh.position.y += (targetY - silkMesh.position.y) * 0.05;
+
+            renderer.render(scene, camera);
+        }
+        animate3D();
+
+        // --- 2. GSAP INTERACTION MECHANICS & KINETIC SCROLL ENGINE ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Fluid Scrolling Link to 3D Rotational Deformation Velocity
+        window.addEventListener('scroll', () => {
+            const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+            gsap.to(silkMesh.rotation, {
+                x: scrollPercent * 1.5,
+                z: scrollPercent * 0.8,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        });
+
+        // Kinetic Reveal Animations for Premium Content Elements
+        gsap.from('.hero-content', {
+            opacity: 0,
+            y: 80,
+            rotationX: 10,
+            duration: 1.5,
+            ease: "power4.out"
+        });
+
+        // Multi-staggering UI elements activation across the visual viewport
+        gsap.utils.toArray('.glass-panel').forEach(panel => {
+            gsap.from(panel, {
+                scrollTrigger: {
+                    trigger: panel,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+
+        // --- 3. PREMIUM PORTFOLIO INTERACTION LIGHTBOX ---
+        const lightbox = document.getElementById('portfolio-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const interactiveTriggers = document.querySelectorAll('.portfolio-item, .media-tablet');
+
+        interactiveTriggers.forEach(item => {
+            item.addEventListener('click', () => {
+                const sourceAsset = item.getAttribute('data-src');
+                if(sourceAsset) {
+                    lightboxImg.src = sourceAsset;
+                    lightbox.classList.add('active');
+                    gsap.fromTo(lightboxImg, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" });
+                }
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            gsap.to(lightboxImg, { scale: 0.8, opacity: 0, duration: 0.3, ease: "power4.in", onComplete: () => {
+                lightbox.classList.remove('active');
+            }});
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) {
+                lightboxClose.click();
+            }
+        });
+    </script>
+</body>
+</html>
